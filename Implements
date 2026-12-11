@@ -1,0 +1,49 @@
+ackage com.mycompany.localgardenserviceapp;
+
+/**
+ *
+ * @author Carol
+ */
+public class Calculation implements ICalculation {
+
+    @Override
+    public double GetVat() {
+        
+
+
+private void calculateAndDisplay() {
+   
+    ICalculation calc = new Calculation(salesData);
+    
+    
+    Calculation fullCalc = (Calculation) calc;
+
+    // 3. Build the report using the interface methods
+    String report = String.format(
+        "--- SALES REPORT ---\n" +
+        "Total Base Sales: R%.2f\n" +
+        "Discount (5%%):   -R%.2f\n" +
+        "VAT (15%%):        R%.2f\n" +
+        "GRAND TOTAL:      R%.2f\n",
+        fullCalc.GetBaseTotal(), 
+        calc.GetDiscount(),
+        calc.GetVat(),
+        calc.GetTotal()
+    );
+
+    txtData.setText(report);
+}
+
+        @Override
+        public double GetDiscount() {
+            throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        }
+
+        @Override
+        public double GetTotal() {
+            throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        }
+    }
+
+    
+}
