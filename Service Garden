@@ -1,0 +1,163 @@
+ackage com.mycompany.localgardenserviceapp;
+import javax.swing.*;
+import java.awt.*;
+import java.util.ArrayList;
+/**
+ *
+ * @author Carol
+ */
+public class LocalGardenServiceApp {
+
+   
+
+    
+
+public class SimpleProductSalesApp extends JFrame {
+     private static final String FILE_NAME = "data.txt";
+    private static final String STARS = "***********************************";
+
+    private final ICalculation calcualtion = new Calculation();
+    
+   
+
+    // Form components
+    private final JComboBox<String> cmbService =
+            new JComboBox<>(new String[]{"Leaf Clearance", "Lawn Mowing", "Hedge Cutting"});
+    private final JTextField txtName = new JTextField();
+   
+   
+    private final JTextArea txtReport = new JTextArea(12, 30);
+    
+     private static final String Filename = "data.txt";
+    private static final String SYMBOLS = "***********************************";
+    
+
+    private final ICalculation sales = new Calculation();
+    private final double[] salesData = {150.00, 200.00, 50.00, 300.00, 120.00};
+    private final double LIMIT = 100.00;
+
+    private final JButton btnCalculate = new JButton("Calculate Sales");
+    private final JTextArea txtData = new JTextArea(10, 30);
+
+    public SimpleProductSalesApp() {
+        setTitle("Garden Service");
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setLayout(new BorderLayout(5, 5));
+
+        add(btnCalculate, BorderLayout.NORTH);
+
+        txtData.setEditable(false);
+        add(new JScrollPane(txtData), BorderLayout.CENTER);
+
+        btnCalculate.addActionListener(e -> calculateAndDisplay());
+
+        pack();
+        setLocationRelativeTo(null);
+    }
+
+    private void calculateAndDisplay() {
+        double total = 0;
+        int overLimit = 0;
+        int underLimit = 0;
+
+        for (double sale : salesData) {
+            total += sale;
+            if (sale > LIMIT) overLimit++;
+            else underLimit++;
+        }
+
+        double discount = total * 0.05;
+        double subTotal = total - discount;
+        double vat = subTotal * 0.15; // 
+        double grandTotal = subTotal + vat;
+
+        String report = String.format(
+            "--- SALES REPORT ---\n" +
+            "Total Base Sales: R%.2f\n" +
+            "Discount (5%%):   -R%.2f\n" +
+            "Subtotal:         R%.2f\n" +
+            "VAT (15%%):        R%.2f\n" +
+            "GRAND TOTAL:      R%.2f\n\n" +
+            "Sales Over Limit (R%.0f):  %d\n" +
+            "Sales Under Limit (R%.0f): %d\n",
+            total, discount, subTotal, vat, grandTotal, LIMIT, overLimit, LIMIT, underLimit
+        );
+
+        txtData.setText(report);
+    }
+
+  
+    
+    
+    // File > Load Bookings, Exit. Tools > Process Booking, Save Booking, Show Session Summary, Clear
+    private void buildMenu() {
+        JMenuBar menuBar = new JMenuBar();
+
+        JMenu fileMenu = new JMenu("File");
+        JMenuItem loadItem = new JMenuItem("load Services");
+        JMenuItem exitItem = new JMenuItem("Exit");
+        loadItem.addActionListener(e -> loadServices());
+        exitItem.addActionListener(e -> System.exit(0));
+        fileMenu.add(loadItem);
+        fileMenu.add(exitItem);
+
+        JMenu toolsMenu = new JMenu("Tools");
+        JMenuItem processItem = new JMenuItem("Process Service");
+        JMenuItem saveItem = new JMenuItem("Save ");
+        JMenuItem summaryItem = new JMenuItem("Show ");
+        JMenuItem clearItem = new JMenuItem("Exit");
+        processItem.addActionListener(e -> processService());
+        saveItem.addActionListener(e -> saveBooking());
+        summaryItem.addActionListener(e -> showSessionSummary());
+        clearItem.addActionListener(e -> clearForm());
+        toolsMenu.add(processItem);
+        toolsMenu.add(saveItem);
+        toolsMenu.add(summaryItem);
+        toolsMenu.add(clearItem);
+
+        menuBar.add(fileMenu);
+        menuBar.add(toolsMenu);
+        setJMenuBar(menuBar);
+    }
+
+    
+
+
+    
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> new LocalGardenServiceApp().setVisible(true));
+    }
+}
+    
+
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
