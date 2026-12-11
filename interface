@@ -1,0 +1,12 @@
+
+package com.mycompany.localgardenserviceapp;
+
+/**
+ *
+ * @author Carol
+ */
+public interface ICalculation {
+    double GetVat();
+    double GetDiscount();
+    double GetTotal();
+}
