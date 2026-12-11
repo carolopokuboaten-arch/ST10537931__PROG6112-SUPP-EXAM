@@ -1,0 +1,89 @@
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+/**
+ *
+ * @author Carol
+ */
+public class LocalGardenServiceAppTest {
+    
+    public LocalGardenServiceAppTest() {
+    }
+   
+public class Calculation {
+    
+    // Returns an array of doubles: [Base Total, Discount, Subtotal, VAT, Grand Total]
+    public double[] calculateTotals(double[] salesData) {
+        double total = 0;
+        for (double sale : salesData) {
+            total += sale;
+        }
+
+        double discount = total * 0.05;
+        double subTotal = total - discount;
+        double vat = subTotal * 0.15;
+        double grandTotal = subTotal + vat;
+
+        return new double[]{total, discount, subTotal, vat, grandTotal};
+    }
+}
+    
+
+
+public class CalculationTest {
+    
+    private Calculation calc;
+    private double[] testData;
+    
+    @BeforeEach
+    public void setUp() {
+        calc = new Calculation();
+        // The exact data from your original code
+        testData = new double[]{150.00, 200.00, 50.00, 300.00, 120.00};
+    }
+
+    
+    @Test
+    public void testCalculateTotals() {
+        System.out.println("Testing calculateTotals");
+        
+        double[] results = calc.calculateTotals(testData);
+        
+        // Using a delta (0.01) because floating-point math can sometimes be slightly off
+        assertEquals(820.00, results[0], 0.01, "Base total should be 820.00");
+        assertEquals(41.00, results[1], 0.01, "Discount should be 41.00");
+        assertEquals(779.00, results[2], 0.01, "Subtotal should be 779.00");
+        assertEquals(116.85, results[3], 0.01, "VAT should be 116.85");
+        assertEquals(895.85, results[4], 0.01, "Grand Total should be 895.85");
+    }
+    
+    /**
+     * Test the limit logic (Over 100 vs Under 100)
+     */
+    @Test
+    public void testLimitLogic() {
+        System.out.println("Testing Over/Under Limit Logic");
+        
+        int overLimit = 0;
+        int underLimit = 0;
+        double limit = 100.00;
+        
+        for (double sale : testData) {
+            if (sale > limit) {
+                overLimit++;
+            } else {
+                underLimit++;
+            }
+        }
+        
+        // 150, 200, 300, and 120 are over 100 (4 items)
+        assertEquals(4, overLimit, "There should be 4 sales over 100");
+        
+        // 50 is under 100 (1 item)
+        assertEquals(1, underLimit, "There should be 1 sale under 100");
+    }
+}
+}
